@@ -1,0 +1,74 @@
+import os
+import sys
+import tempfile
+import unittest
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "plugins"))
+
+from setup_lib import build_env, find_repo_root, rel_posix, run, terminal_cwd  # noqa: E402
+
+
+class FindRepoRootTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.base = os.path.realpath(self.tmp.name)
+
+    def test_find_repo_root(self):
+        repo = os.path.join(self.base, "a")
+        os.makedirs(os.path.join(repo, ".git"))
+        os.makedirs(os.path.join(repo, "b"))
+        src = os.path.join(repo, "b", "c.php")
+        open(src, "w").close()
+        self.assertEqual(find_repo_root(src), repo)
+        self.assertEqual(find_repo_root(os.path.join(repo, "b")), repo)
+
+    def test_find_repo_root_gitfile(self):
+        repo = os.path.join(self.base, "a")
+        os.makedirs(os.path.join(repo, "b"))
+        with open(os.path.join(repo, ".git"), "w") as f:
+            f.write("gitdir: /elsewhere/.git/worktrees/a\n")
+        src = os.path.join(repo, "b", "c.php")
+        open(src, "w").close()
+        self.assertEqual(find_repo_root(src), repo)
+
+    def test_find_repo_root_none(self):
+        nested = os.path.join(self.base, "x", "y")
+        os.makedirs(nested)
+        src = os.path.join(nested, "z.txt")
+        open(src, "w").close()
+        self.assertIsNone(find_repo_root(src))
+
+
+class RelPosixTests(unittest.TestCase):
+    def test_rel_posix(self):
+        self.assertEqual(rel_posix("/r/app/X.php", "/r"), "app/X.php")
+
+
+class TerminalCwdTests(unittest.TestCase):
+    def test_terminal_cwd_fallback(self):
+        self.assertEqual(terminal_cwd("/nogit/x.json", ["/nogit"]), "/nogit")
+
+    def test_terminal_cwd_no_file(self):
+        self.assertIsNone(terminal_cwd(None, []))
+
+
+class BuildEnvTests(unittest.TestCase):
+    def test_build_env_prepends_paths(self):
+        base = {"PATH": "/usr/bin"}
+        env = build_env(base, ["~/n/bin", "/opt/homebrew/bin"])
+        self.assertEqual(env["PATH"], os.path.expanduser("~/n/bin") + ":/opt/homebrew/bin:/usr/bin")
+        self.assertEqual(base, {"PATH": "/usr/bin"})
+
+    def test_build_env_without_path(self):
+        env = build_env({}, ["/opt/homebrew/bin"])
+        self.assertEqual(env["PATH"], "/opt/homebrew/bin")
+
+
+class RunTests(unittest.TestCase):
+    def test_run_no_shell(self):
+        self.assertEqual(run(["echo", "$HOME"], "/", {"PATH": "/bin"})[1].strip(), "$HOME")
+
+
+if __name__ == "__main__":
+    unittest.main()

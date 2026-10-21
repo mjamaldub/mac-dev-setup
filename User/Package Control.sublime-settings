@@ -1,0 +1,29 @@
+{
+	"installed_packages": [
+		"A File Icon",
+		"DotENV",
+		"Dockerfile Syntax Highlighting",
+		"GitSavvy",
+		"JsPrettier",
+		"Laravel Blade",
+		"LSP",
+		"LSP-css",
+		"LSP-eslint",
+		"LSP-file-watcher-chokidar",
+		"LSP-html",
+		"LSP-intelephense",
+		"LSP-json",
+		"LSP-pyright",
+		"LSP-ruff",
+		"LSP-tailwindcss",
+		"LSP-typescript",
+		"LSP-yaml",
+		"MarkdownPreview",
+		"MarkdownTOC",
+		"Monokai++",
+		"Package Control",
+		"PostgreSQL Syntax Highlighting",
+		"Terminus"
+	],
+	"remove_orphaned": true
+}

@@ -1,0 +1,33 @@
+{
+	"ignored_packages": ["Vintage"],
+
+	"theme": "Adaptive.sublime-theme",
+	"color_scheme": "Packages/Monokai++/themes/Monokai++.tmTheme",
+	"font_face": "Fira Code",
+	"font_size": 13,
+	"font_options": ["gray_antialias"],
+	"line_padding_top": 2,
+	"line_padding_bottom": 2,
+	"highlight_line": true,
+	"highlight_modified_tabs": true,
+	"bold_folder_labels": true,
+	"indent_guide_options": ["draw_normal", "draw_active"],
+	"rulers": [120],
+	"show_full_path": true,
+	"show_encoding": true,
+	"show_line_endings": true,
+	"mini_diff": true,
+
+	"translate_tabs_to_spaces": true,
+	"detect_indentation": true,
+	"trim_trailing_white_space_on_save": "none",
+	"ensure_newline_at_eof_on_save": false,
+	"drag_text": false,
+	"save_on_focus_lost": false,
+	"hot_exit": "always",
+
+	"index_files": true,
+	"folder_exclude_patterns": [".git", "node_modules", "public/build", "storage/framework", ".next", "dist", "__pycache__", ".venv"],
+	"file_exclude_patterns": ["*.lock", "package-lock.json", "pnpm-lock.yaml", "yarn.lock", "composer.lock", "*.pyc", ".DS_Store"],
+	"binary_file_patterns": ["*.jpg", "*.jpeg", "*.png", "*.gif", "*.ttf", "*.tga", "*.dds", "*.ico", "*.eot", "*.pdf", "*.swf", "*.jar", "*.zip", "node_modules/", "public/build/", "storage/framework/", "*.lock", "vendor/"]
+}

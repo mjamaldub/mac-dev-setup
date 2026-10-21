@@ -169,7 +169,7 @@ Pick the strongest vetted set. Starting candidates (each must pass §6):
 
 All of these live in this repo (`~/project/sublime-setup/plugins/`) and get linked or copied into `Packages/User/`. Each one:
 - uses only the Sublime API and the Python standard library;
-- calls only local `git`, `vendor/bin/pint` (run with the PHP from §7.3) and `npx`, with arguments passed as a list and never through a shell;
+- calls only local `git`, `vendor/bin/pint` (run with the PHP from §7.3), `npx` and macOS `open` (§8.4 fallback only), with arguments passed as a list and never through a shell;
 - has no network access;
 - is short enough to read in one sitting.
 
@@ -200,6 +200,24 @@ All of these live in this repo (`~/project/sublime-setup/plugins/`) and get link
 - Runs the nearest `vendor/bin/pint <file>` from the file's Laravel root, then reloads the file.
 - Shows a clear status message if Pint isn't found.
 - The "Format file" dispatcher (§7.7) sends PHP to Pint, JS/TS to Prettier and Python to Ruff.
+
+### 8.4 Ask Gemini about this
+
+*(Owner: they have a company Google Workspace account with Gemini Pro on gemini.google.com, and company code may go to it.)*
+
+- **Preferred: the Gemini CLI**, in its own Terminus tab per repo, with the same behaviour as §8.2: it types an `@path` reference plus the selected lines, and doesn't submit them.
+  - Gemini CLI stopped serving personal Google AI Pro, Ultra and free accounts on 2026-06-18.
+  - Organisation access still works, but it needs a Gemini Code Assist Standard or Enterprise licence, or Google Cloud access with `GOOGLE_CLOUD_PROJECT` set.
+  - A Workspace Gemini **app** licence may not cover the CLI.
+  - So the builder vets `@google/gemini-cli` (§6), then has the owner sign in with the work account.
+  - It only goes in if the sign-in works and the Pro model is selectable.
+- **Fallback: the browser.** If the CLI sign-in fails:
+  - The command puts the question, the file path and the selected code on the clipboard.
+  - It then opens `https://gemini.google.com/app` with the system `open` command, adding `authuser=<work email>` if that picks the work account (to be confirmed). The owner pastes it there.
+  - The model can't be chosen from the URL, so the owner picks Pro in Gemini's own menu.
+  - This uses no network access from the plugin, so §8's network rule holds.
+- **Never** point it at `gemini.com`, which is a cryptocurrency exchange, or at any non-Google host.
+- **Antigravity CLI is not used:** it installs by piping a remote script into bash, and its licence is unclear, which fails §6. Revisit it only if that changes.
 
 ### Tests
 
@@ -260,6 +278,7 @@ Emmet is installed but wasn't discussed. Keep it only if it passes vetting and d
   - blame;
   - the side-by-side diff vs HEAD and vs `main`, with linked scrolling.
 - [ ] Cmd+` toggles the terminal. Claude starts there. "Ask Claude about this" types a correct `@path#L..` reference.
+- [ ] "Ask Gemini about this" works through whichever route §8.4 ended up with: the CLI tab with the work account and Pro, or the clipboard plus gemini.google.com.
 - [ ] No auto-save, no format on save, no whitespace changes on save.
 - [ ] Memory with neo-crm open and the language servers running is noted, and compared with VS Code on the same workspace.
 - [ ] `docs/cheatsheet.md`: one page of the shortcuts that matter, including the ones from §7.4 and the plugin commands.

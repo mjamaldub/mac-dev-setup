@@ -4,5 +4,7 @@
 	{ "keys": ["ctrl+-"], "command": "jump_back" },
 	{ "keys": ["shift+f12"], "command": "lsp_symbol_references", "context": [{ "key": "lsp.session_with_capability", "operand": "referencesProvider" }] },
 	{ "keys": ["f6"], "command": "lsp_symbol_rename", "context": [{ "key": "lsp.session_with_capability", "operand": "renameProvider" }] },
-	{ "keys": ["super+."], "command": "lsp_code_actions", "context": [{ "key": "lsp.session_with_capability", "operand": "codeActionProvider" }] }
+	{ "keys": ["super+."], "command": "lsp_code_actions", "context": [{ "key": "lsp.session_with_capability", "operand": "codeActionProvider" }] },
+	{ "keys": ["super+k", "super+d"], "command": "setup_diff_vs_head" },
+	{ "keys": ["super+k", "super+b"], "command": "setup_diff_vs_branch" }
 ]

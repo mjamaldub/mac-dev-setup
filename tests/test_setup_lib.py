@@ -5,7 +5,7 @@ import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "plugins"))
 
-from setup_lib import build_env, find_repo_root, rel_posix, run, terminal_cwd  # noqa: E402
+from setup_lib import build_env, default_branch, find_repo_root, parse_branches, rel_posix, run, terminal_cwd  # noqa: E402
 
 
 class FindRepoRootTests(unittest.TestCase):
@@ -68,6 +68,27 @@ class BuildEnvTests(unittest.TestCase):
 class RunTests(unittest.TestCase):
     def test_run_no_shell(self):
         self.assertEqual(run(["echo", "$HOME"], "/", {"PATH": "/bin"})[1].strip(), "$HOME")
+
+
+class BranchTests(unittest.TestCase):
+    def test_default_branch_main(self):
+        self.assertEqual(default_branch(["dev", "main"], "dev"), "main")
+
+    def test_default_branch_master(self):
+        self.assertEqual(default_branch(["master", "x"], "x"), "master")
+
+    def test_default_branch_fallback(self):
+        self.assertEqual(default_branch(["feat", "dev"], "feat"), "dev")
+
+    def test_default_branch_none(self):
+        self.assertIsNone(default_branch(["solo"], "solo"))
+
+    def test_parse_branches(self):
+        self.assertEqual(parse_branches("*feat\n main\n"), (["feat", "main"], "feat"))
+
+    def test_parse_branches_skips_blank_and_detached(self):
+        out = "* (HEAD detached at abc)\n\n main\n"
+        self.assertEqual(parse_branches(out), (["main"], ""))
 
 
 if __name__ == "__main__":

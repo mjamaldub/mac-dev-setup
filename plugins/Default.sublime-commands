@@ -1,0 +1,4 @@
+[
+	{ "caption": "Diff: Side by Side vs HEAD", "command": "setup_diff_vs_head" },
+	{ "caption": "Diff: Side by Side vs Branch…", "command": "setup_diff_vs_branch" }
+]

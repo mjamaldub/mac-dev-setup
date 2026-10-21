@@ -40,3 +40,24 @@ def run(args: List[str], cwd: str, env: Dict[str, str]) -> Tuple[int, str, str]:
         args, cwd=cwd, env=env, shell=False, capture_output=True, text=True, timeout=30
     )
     return proc.returncode, proc.stdout, proc.stderr
+
+
+def parse_branches(git_branch_output: str) -> Tuple[List[str], str]:
+    names, current = [], ""
+    for line in git_branch_output.splitlines():
+        line = line.strip()
+        is_current = line.startswith("*")
+        name = line.lstrip("*").strip()
+        if not name or name.startswith("(HEAD detached"):
+            continue
+        names.append(name)
+        if is_current:
+            current = name
+    return names, current
+
+
+def default_branch(branches: List[str], current: str) -> Optional[str]:
+    for name in ("main", "master"):
+        if name in branches:
+            return name
+    return next((b for b in branches if b != current), None)

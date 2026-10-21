@@ -90,3 +90,14 @@ Dependency rule: a FAIL dependency makes every dependent FAIL. Licence rule: no 
 - PostgreSQL Syntax Highlighting: low. Syntax only; README says BSD-compatible, no licence file.
 - SideBarEnhancements: low. No licence; unwanted, simply drop.
 - Dropped, not waiver candidates: Emmet, SqlBeautifier, SQLTools.
+
+## Owner waivers (2026-10-22)
+
+Owner rule: open source + widely used + maintained + pinned version + no surprise network activity = acceptable for local single-user use, even with advisories not reachable locally. A row listed here as WAIVED may be installed as if it were PASS.
+
+- WAIVED: Jinja2 3.1.3, LSP, and every LSP-* wrapper listed above (via Jinja2).
+- WAIVED: LSP-intelephense / intelephense (closed source; explicit owner choice, already used in VS Code).
+- WAIVED: LSP-json, LSP-file-watcher-chokidar / chokidar (braces DoS unreachable).
+- WAIVED: PostgreSQL Syntax Highlighting (no licence file).
+- Condition on LSP-Laravel: `server_path` must point at a sha256-verified binary; no auto-download.
+- Not installed: Emmet, SqlBeautifier, SQLTools, SideBarEnhancements (remove from installed_packages).

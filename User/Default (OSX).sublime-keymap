@@ -1,12 +1,11 @@
 [
-	{ "keys": ["super+`"], "command": "setup_toggle_terminal" },
-	{ "keys": ["super+shift+l"], "command": "setup_ask_agent", "args": { "kind": "claude" } },
-	{ "keys": ["super+shift+g"], "command": "setup_ask_agent", "args": { "kind": "gemini" } },
+	{ "keys": ["ctrl+shift+t"], "command": "setup_toggle_terminal" },
+	{ "keys": ["ctrl+shift+l"], "command": "setup_ask_agent", "args": { "kind": "claude" } },
+	{ "keys": ["ctrl+shift+g"], "command": "setup_ask_agent", "args": { "kind": "gemini" } },
 	{ "keys": ["f12"], "command": "lsp_symbol_definition", "context": [{ "key": "lsp.session_with_capability", "operand": "definitionProvider" }] },
-	{ "keys": ["ctrl+-"], "command": "jump_back" },
 	{ "keys": ["shift+f12"], "command": "lsp_symbol_references", "context": [{ "key": "lsp.session_with_capability", "operand": "referencesProvider" }] },
-	{ "keys": ["f6"], "command": "lsp_symbol_rename", "context": [{ "key": "lsp.session_with_capability", "operand": "renameProvider" }] },
-	{ "keys": ["super+."], "command": "lsp_code_actions", "context": [{ "key": "lsp.session_with_capability", "operand": "codeActionProvider" }] },
+	{ "keys": ["ctrl+shift+n"], "command": "lsp_symbol_rename", "context": [{ "key": "lsp.session_with_capability", "operand": "renameProvider" }] },
+	{ "keys": ["super+period"], "command": "lsp_code_actions", "context": [{ "key": "lsp.session_with_capability", "operand": "codeActionProvider" }] },
 	{ "keys": ["ctrl+shift+d"], "command": "setup_diff_vs_head" },
 	{ "keys": ["ctrl+shift+b"], "command": "setup_diff_vs_branch" },
 	{ "keys": ["ctrl+shift+f"], "command": "setup_format_file" }

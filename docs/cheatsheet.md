@@ -19,7 +19,7 @@ Open the workspace: `subl ~/project/neo-crm/neo-crm.sublime-project`. Saving and
 | F12 | Go to definition |
 | Ctrl+- | Jump back |
 | Shift+F12 | Find references |
-| F6 | Rename symbol |
+| Ctrl+Shift+N | Rename symbol |
 | Cmd+. | Code actions / quick fix |
 | Ctrl+Shift+F | Format file: Pint (PHP), Prettier (JS/TS/CSS/JSON/MD), Ruff (Python). Save first for PHP and Prettier |
 
@@ -27,9 +27,9 @@ Open the workspace: `subl ~/project/neo-crm/neo-crm.sublime-project`. Saving and
 
 | Key | Does |
 |---|---|
-| Cmd+` | Toggle the terminal panel (opens in the file's git repo) |
-| Cmd+Shift+L | Ask Claude: types `@file#Lx-y` into a Claude tab for this repo, not submitted |
-| Cmd+Shift+G | Ask Gemini: copies path, lines and code, opens gemini.google.com (account from `GEMINI_AUTHUSER`); paste with Cmd+V |
+| Ctrl+Shift+T | Toggle the terminal panel (opens in the file's git repo) |
+| Ctrl+Shift+L | Ask Claude: types `@file#Lx-y` into a Claude tab for this repo, not submitted |
+| Ctrl+Shift+G | Ask Gemini: copies path, lines and code, opens gemini.google.com (account from `GEMINI_AUTHUSER`); paste with Cmd+V |
 
 ## Diffs (git stays in the terminal)
 

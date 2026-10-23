@@ -114,6 +114,15 @@ class TestKeybindings(TestCase):
         kinds = sorted(b["args"]["kind"] for b in self.ours if b["command"] == "setup_ask_agent")
         self.assertEqual(kinds, ["claude", "gemini"])
 
+    def test_terminus_commands_exist_in_terminus_package(self):
+        src = "".join(sublime.load_resource(r) for r in sublime.find_resources("*.py")
+                      if r.startswith("Packages/Terminus/"))
+        bound = [b for b in self.ours if b["command"].startswith("terminus_")]
+        self.assertTrue(bound)
+        for b in bound:
+            cls = "".join(p.title() for p in b["command"].split("_")) + "Command"
+            self.assertIn("class " + cls + "(", src)
+
     def test_lsp_commands_and_context_exist_in_lsp_package(self):
         src = "".join(sublime.load_resource(r) for r in sublime.find_resources("*.py")
                       if r.startswith("Packages/LSP/"))

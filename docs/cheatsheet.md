@@ -1,5 +1,7 @@
 # Sublime cheat sheet
 
+All custom keys use Control ⌃ (not Command ⌘) unless shown as Cmd.
+
 Open the workspace: `subl ~/project/neo-crm/neo-crm.sublime-project`. Saving and formatting are manual.
 
 ## Find your way
@@ -28,6 +30,7 @@ Open the workspace: `subl ~/project/neo-crm/neo-crm.sublime-project`. Saving and
 | Key | Does |
 |---|---|
 | Ctrl+Shift+T | Toggle the terminal panel (opens in the file's git repo) |
+| Ctrl+Shift+O | New terminal tab in the file's folder (press again for more; drag a tab to split) |
 | Ctrl+Shift+L | Ask Claude: types `@file#Lx-y` into a Claude tab for this repo, not submitted |
 | Ctrl+Shift+G | Ask Gemini: copies path, lines and code, opens gemini.google.com (account from `GEMINI_AUTHUSER`); paste with Cmd+V |
 

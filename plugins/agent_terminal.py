@@ -1,10 +1,11 @@
 import os
+import subprocess
 from typing import Optional
 
 import sublime
 import sublime_plugin
 
-from .setup_lib import agent_ref, build_env, find_repo_root, rel_posix, selection_rows, terminal_cwd, terminal_tag
+from .setup_lib import agent_ref, build_env, find_repo_root, gemini_url, rel_posix, run, selection_rows, terminal_cwd, terminal_tag
 
 _PANEL = "Terminus"
 
@@ -55,6 +56,17 @@ class SetupAskAgentCommand(sublime_plugin.WindowCommand):
             (view.rowcol(r.begin())[0], view.rowcol(r.end())[0], view.rowcol(r.end())[1])
             for r in view.sel() if not r.empty()
         ])
+        settings = _settings()
+        if kind == "gemini" and settings.get("gemini_route") == "browser":
+            sel = [view.substr(r) for r in view.sel() if not r.empty()]
+            code = "\n\n".join(sel) if sel else view.substr(sublime.Region(0, view.size()))
+            sublime.set_clipboard("{}\n```\n{}\n```\n".format(agent_ref(kind, rel, rows).strip(), code))
+            env = build_env(dict(os.environ), settings.get("path_prepend", []))
+            try:
+                run(["open", gemini_url(settings.get("gemini_authuser", ""))], cwd, env)
+            except (subprocess.TimeoutExpired, FileNotFoundError):
+                return sublime.status_message("Could not open Gemini in the browser")
+            return sublime.status_message("Code copied: paste into Gemini with Cmd+V")
         tag = terminal_tag(kind, cwd)
         text = agent_ref(kind, rel, rows)
 

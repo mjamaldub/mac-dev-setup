@@ -2,10 +2,11 @@ import os
 import sys
 import tempfile
 import unittest
+from urllib.parse import urlparse
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "plugins"))
 
-from setup_lib import build_env, default_branch, find_repo_root, parse_branches, rel_posix, run, terminal_cwd, selection_rows, agent_ref, terminal_tag, find_pint_root, formatter_for, format_blocker  # noqa: E402
+from setup_lib import build_env, default_branch, find_repo_root, parse_branches, rel_posix, run, terminal_cwd, selection_rows, agent_ref, terminal_tag, find_pint_root, formatter_for, format_blocker, gemini_url  # noqa: E402
 
 
 class FindRepoRootTests(unittest.TestCase):
@@ -131,6 +132,15 @@ class FormatTests(unittest.TestCase):
         self.assertEqual(format_blocker(True, "prettier"), "Save the file first")
         self.assertIsNone(format_blocker(True, "ruff"))
         self.assertEqual(format_blocker(False, None), "No formatter for this file")
+
+    def test_gemini_url_plain(self):
+        self.assertEqual(gemini_url(""), "https://gemini.google.com/app")
+
+    def test_gemini_url_user(self):
+        self.assertEqual(gemini_url("me@co.com"), "https://gemini.google.com/app?authuser=me%40co.com")
+
+    def test_gemini_url_host(self):
+        self.assertEqual(urlparse(gemini_url("x")).hostname, "gemini.google.com")
 
 
 if __name__ == "__main__":

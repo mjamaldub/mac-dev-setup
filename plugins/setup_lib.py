@@ -1,5 +1,6 @@
 import os
 import subprocess
+from urllib.parse import quote
 from typing import Dict, List, Optional, Tuple
 
 
@@ -83,6 +84,11 @@ def agent_ref(kind: str, rel: str, rows: List[Tuple[int, int]]) -> str:
         else:
             out.append("{}#L{}-{}".format(path, a, b) if a != b else "{}#L{}".format(path, a))
     return " ".join(out) + " "
+
+
+def gemini_url(authuser: str) -> str:
+    url = "https://gemini.google.com/app"
+    return url + "?authuser=" + quote(authuser) if authuser else url
 
 
 def terminal_tag(kind: str, cwd: str) -> str:

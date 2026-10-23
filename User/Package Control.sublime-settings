@@ -26,5 +26,6 @@
 		"Terminus",
 		"UnitTesting"
 	],
-	"remove_orphaned": true
+	"remove_orphaned": true,
+	"in_process_packages": []
 }

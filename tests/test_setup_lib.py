@@ -5,7 +5,7 @@ import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "plugins"))
 
-from setup_lib import build_env, default_branch, find_repo_root, parse_branches, rel_posix, run, terminal_cwd, selection_rows, agent_ref, terminal_tag  # noqa: E402
+from setup_lib import build_env, default_branch, find_repo_root, parse_branches, rel_posix, run, terminal_cwd, selection_rows, agent_ref, terminal_tag, find_pint_root, formatter_for, format_blocker  # noqa: E402
 
 
 class FindRepoRootTests(unittest.TestCase):
@@ -101,6 +101,36 @@ class AgentTests(unittest.TestCase):
     def test_agent_ref_gemini(self): self.assertEqual(agent_ref("gemini", "a.ts", [(5, 9)]), "@a.ts (lines 5-9) ")
     def test_agent_ref_escapes_spaces(self): self.assertEqual(agent_ref("claude", "my dir/a.ts", []), "@my\\ dir/a.ts ")
     def test_terminal_tag(self): self.assertEqual(terminal_tag("claude", "/r/neo"), "claude:/r/neo")
+
+
+class FormatTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.base = os.path.realpath(self.tmp.name)
+
+    def test_find_pint_root(self):
+        os.makedirs(os.path.join(self.base, "neo", "vendor", "bin"))
+        os.makedirs(os.path.join(self.base, "neo", "app"))
+        open(os.path.join(self.base, "neo", "vendor", "bin", "pint"), "w").close()
+        self.assertEqual(find_pint_root(os.path.join(self.base, "neo", "app", "X.php")), os.path.join(self.base, "neo"))
+
+    def test_find_pint_root_none(self):
+        os.makedirs(os.path.join(self.base, "x"))
+        self.assertIsNone(find_pint_root(os.path.join(self.base, "x", "X.php")))
+
+    def test_formatter_for(self):
+        self.assertEqual(formatter_for("a/X.php"), "pint")
+        self.assertIsNone(formatter_for("v/x.blade.php"))
+        self.assertEqual(formatter_for("C.tsx"), "prettier")
+        self.assertEqual(formatter_for("m.py"), "ruff")
+        self.assertIsNone(formatter_for("Makefile"))
+
+    def test_format_blocker(self):
+        self.assertEqual(format_blocker(True, "pint"), "Save the file first")
+        self.assertEqual(format_blocker(True, "prettier"), "Save the file first")
+        self.assertIsNone(format_blocker(True, "ruff"))
+        self.assertEqual(format_blocker(False, None), "No formatter for this file")
 
 
 if __name__ == "__main__":

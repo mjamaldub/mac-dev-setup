@@ -87,3 +87,38 @@ def agent_ref(kind: str, rel: str, rows: List[Tuple[int, int]]) -> str:
 
 def terminal_tag(kind: str, cwd: str) -> str:
     return kind + ":" + cwd
+
+
+def find_pint_root(path: str) -> Optional[str]:
+    d = os.path.dirname(path) if not os.path.isdir(path) else path
+    while True:
+        if os.path.isfile(os.path.join(d, "vendor", "bin", "pint")):
+            return d
+        parent = os.path.dirname(d)
+        if parent == d:
+            return None
+        d = parent
+
+
+_PRETTIER_EXTS = (".js", ".jsx", ".ts", ".tsx", ".css", ".json", ".md", ".mjs", ".cjs")
+
+
+def formatter_for(file_name: str) -> Optional[str]:
+    name = file_name.lower()
+    if name.endswith(".blade.php"):
+        return None
+    if name.endswith(".php"):
+        return "pint"
+    if name.endswith(_PRETTIER_EXTS):
+        return "prettier"
+    if name.endswith(".py"):
+        return "ruff"
+    return None
+
+
+def format_blocker(is_dirty: bool, kind: Optional[str]) -> Optional[str]:
+    if kind is None:
+        return "No formatter for this file"
+    if is_dirty and kind in ("pint", "prettier"):
+        return "Save the file first"
+    return None

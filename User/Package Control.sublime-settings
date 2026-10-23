@@ -23,7 +23,8 @@
 		"Monokai++",
 		"Package Control",
 		"PostgreSQL Syntax Highlighting",
-		"Terminus"
+		"Terminus",
+		"UnitTesting"
 	],
 	"remove_orphaned": true
 }

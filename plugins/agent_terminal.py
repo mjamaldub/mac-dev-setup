@@ -63,7 +63,7 @@ class SetupAskAgentCommand(sublime_plugin.WindowCommand):
             sublime.set_clipboard("{}\n```\n{}\n```\n".format(agent_ref(kind, rel, rows).strip(), code))
             env = build_env(dict(os.environ), settings.get("path_prepend", []))
             try:
-                run(["open", gemini_url(settings.get("gemini_authuser", ""))], cwd, env)
+                run(["open", gemini_url(os.environ.get("GEMINI_AUTHUSER") or settings.get("gemini_authuser", ""))], cwd, env)
             except (subprocess.TimeoutExpired, FileNotFoundError):
                 return sublime.status_message("Could not open Gemini in the browser")
             return sublime.status_message("Code copied: paste into Gemini with Cmd+V")

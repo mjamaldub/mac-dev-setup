@@ -21,7 +21,7 @@ Open the workspace: `subl ~/project/neo-crm/neo-crm.sublime-project`. Saving and
 | Shift+F12 | Find references |
 | F6 | Rename symbol |
 | Cmd+. | Code actions / quick fix |
-| Cmd+Alt+F | Format file: Pint (PHP), Prettier (JS/TS/CSS/JSON/MD), Ruff (Python). Save first for PHP and Prettier |
+| Ctrl+Shift+F | Format file: Pint (PHP), Prettier (JS/TS/CSS/JSON/MD), Ruff (Python). Save first for PHP and Prettier |
 
 ## Terminal and AI
 
@@ -35,8 +35,8 @@ Open the workspace: `subl ~/project/neo-crm/neo-crm.sublime-project`. Saving and
 
 | Key / palette | Does |
 |---|---|
-| Cmd+K Cmd+D | Side-by-side diff of this file vs HEAD (close either side to restore the layout) |
-| Cmd+K Cmd+B | Side-by-side diff vs a branch's merge-base (`main` preselected) |
+| Ctrl+Shift+D | Side-by-side diff of this file vs HEAD (close either side to restore the layout) |
+| Ctrl+Shift+B | Side-by-side diff vs a branch's merge-base (`main` preselected) |
 | `git: diff current file inline` | Inline diff of this file |
 | `git: diff` | All changes in the repo |
 | `git: File History` | Commits touching this file |

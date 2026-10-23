@@ -40,15 +40,19 @@ def _sync_scroll(window, left, right, last):
     pair = _PAIRS.get(window.id())
     if not (pair and pair["left"] == left.id() and left.is_valid() and right.is_valid()):
         return
+    lw, rw = left.window(), right.window()
+    if lw is None or rw is None or lw.id() != window.id() or rw.id() != window.id():
+        _PAIRS.pop(window.id(), None)
+        return
     lp, rp = left.viewport_position(), right.viewport_position()
-    if lp != last:
+    if lp != last[0]:
         right.set_viewport_position(lp, False)
-        rp = lp
-    elif rp != last:
+    elif rp != last[1]:
         left.set_viewport_position(rp, False)
-        lp = rp
+    # re-read both: Sublime clamps to content height, so a longer view can scroll past the shorter one
     # shortcut: polling scroll sync, no padding for uneven blocks; upgrade if Sublime adds a scroll event
-    sublime.set_timeout(lambda: _sync_scroll(window, left, right, lp), 100)
+    last = (left.viewport_position(), right.viewport_position())
+    sublime.set_timeout(lambda: _sync_scroll(window, left, right, last), 100)
 
 
 def _open_pair(window, view, rel, ref, base_text):
@@ -64,7 +68,7 @@ def _open_pair(window, view, rel, ref, base_text):
     window.focus_view(view)
     view.set_reference_document(base_text)
     _PAIRS[window.id()]["left"] = left.id()
-    _sync_scroll(window, left, view, left.viewport_position())
+    _sync_scroll(window, left, view, (left.viewport_position(), view.viewport_position()))
 
 
 class _DiffBase(sublime_plugin.WindowCommand):
@@ -95,7 +99,7 @@ class _DiffBase(sublime_plugin.WindowCommand):
         pre = default_branch(names, current)
 
         def on_select(i):
-            if i < 0:
+            if i < 0 or not view.is_valid() or not window.is_valid():
                 return
             branch = names[i]
             mb = _git(window, ["merge-base", branch, "HEAD"], root)

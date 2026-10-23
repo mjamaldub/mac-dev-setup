@@ -30,5 +30,5 @@
 	"folder_exclude_patterns": [".git", "node_modules", "public/build", "storage/framework", ".next", "dist", "__pycache__", ".venv"],
 	"file_exclude_patterns": ["*.lock", "package-lock.json", "pnpm-lock.yaml", "yarn.lock", "composer.lock", "*.pyc", ".DS_Store"],
 	"binary_file_patterns": ["*.jpg", "*.jpeg", "*.png", "*.gif", "*.ttf", "*.tga", "*.dds", "*.ico", "*.eot", "*.pdf", "*.swf", "*.jar", "*.zip", "node_modules/", "public/build/", "storage/framework/", "*.lock", "vendor/"],
-	"file_icon_theme": ""
+	"file_icon_theme": "A File Icon.sublime-file-icons"
 }

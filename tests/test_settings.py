@@ -50,6 +50,12 @@ class TestSettings(unittest.TestCase):
         self.assertIs(p["ensure_newline_at_eof_on_save"], False)
         self.assertIn("Monokai", p["color_scheme"])
 
+    def test_sidebar_uses_a_file_icon_theme(self):
+        # "" is Sublime's plain built-in set; the theme ships inside the A File Icon package
+        p = load("Preferences.sublime-settings")
+        self.assertEqual(p["file_icon_theme"], "A File Icon.sublime-file-icons")
+        self.assertIn("A File Icon", load("Package Control.sublime-settings")["installed_packages"])
+
     def test_installed_packages_all_passed_vetting(self):
         pk = load("Package Control.sublime-settings")
         self.assertIs(pk["remove_orphaned"], True)

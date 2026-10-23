@@ -83,6 +83,12 @@ class TestSettings(unittest.TestCase):
             self.assertNotIn(k, seen)
             seen.append(k)
 
+    def test_project_folders(self):
+        with open(os.path.join(ROOT, "projects", "neo-crm.sublime-project"), encoding="utf-8") as f:
+            folders = json.load(f)["folders"]
+        self.assertEqual([x["path"] for x in folders], ["neo", "spectre"])
+        self.assertEqual([x["name"] for x in folders], ["neo (API)", "spectre (Frontend)"])
+
 
 if __name__ == "__main__":
     unittest.main()

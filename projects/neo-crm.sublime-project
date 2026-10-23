@@ -1,0 +1,16 @@
+{
+	"folders": [
+		{
+			"path": "neo",
+			"name": "neo (API)",
+			"folder_exclude_patterns": [".git", "node_modules", "public/build", "storage/framework", ".next", "dist", "__pycache__", ".venv"],
+			"file_exclude_patterns": ["*.lock", "package-lock.json", "pnpm-lock.yaml", "yarn.lock", "composer.lock", "*.pyc", ".DS_Store"]
+		},
+		{
+			"path": "spectre",
+			"name": "spectre (Frontend)",
+			"folder_exclude_patterns": [".git", "node_modules", ".next", "dist", "__pycache__", ".venv"],
+			"file_exclude_patterns": ["*.lock", "package-lock.json", "pnpm-lock.yaml", "yarn.lock", "*.pyc", ".DS_Store"]
+		}
+	]
+}

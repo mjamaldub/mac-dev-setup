@@ -23,8 +23,6 @@ MACOS_RESERVED = {"super+backquote", "super+tab", "super+space", "ctrl+space", "
                   "super+m", "super+q", "super+alt+d", "super+alt+escape", "super+ctrl+f", "super+ctrl+q",
                   "super+shift+3", "super+shift+4", "super+shift+5", "ctrl+up", "ctrl+down",
                   "ctrl+left", "ctrl+right", "super+ctrl+space", "super+shift+q"}
-# overrides we chose on purpose: same action, LSP-backed, falls back to the default without a server
-INTENDED = {("f12",): "goto_definition", ("shift+f12",): "goto_reference"}  # normalized form
 LSP_CLASSES = {"lsp_symbol_definition": "LspSymbolDefinitionCommand",
                "lsp_symbol_references": "LspSymbolReferencesCommand",
                "lsp_symbol_rename": "LspSymbolRenameCommand",
@@ -85,9 +83,6 @@ class TestKeybindings(TestCase):
         for b in self.ours:
             k = keys_of(b)
             hits = [h for h in self.others.get(k, []) if h[1] != b["command"]]
-            if k in INTENDED:
-                hits = [h for h in hits if h[1] != INTENDED[k] and not h[0].startswith("Packages/LSP/")
-                        and h[1] != "auto_complete_open_link"]
             self.assertEqual(hits, [], "{} -> {} shadows {}".format(k, b["command"], hits))
             chords = [o for o in self.others if len(o) > len(k) and o[:len(k)] == k]
             self.assertEqual(chords, [], "{} blocks chords {}".format(k, chords))
@@ -95,6 +90,11 @@ class TestKeybindings(TestCase):
     def test_not_a_macos_system_shortcut(self):
         for b in self.ours:
             self.assertNotIn(keys_of(b)[0], {norm(k) for k in MACOS_RESERVED}, b)
+
+    def test_no_function_keys(self):
+        # F1-F12 are brightness/volume/media keys on a Mac unless fn is held
+        for b in self.ours:
+            self.assertNotRegex(keys_of(b)[0], r"(^|\+)f[0-9]+$", b)
 
     def test_key_names_are_valid(self):
         valid_last = re.compile(r"^([a-z0-9]|f([1-9]|1[0-9]|20)|" + "|".join(CHAR_NAMES.values())

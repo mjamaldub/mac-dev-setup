@@ -16,9 +16,9 @@ Open the workspace: `subl ~/project/neo-crm/neo-crm.sublime-project`. Saving and
 
 | Key | Does |
 |---|---|
-| F12 | Go to definition |
+| Ctrl+Shift+J | Go to definition |
 | Ctrl+- | Jump back |
-| Shift+F12 | Find references |
+| Ctrl+Shift+U | Find references |
 | Ctrl+Shift+N | Rename symbol |
 | Cmd+. | Code actions / quick fix |
 | Ctrl+Shift+F | Format file: Pint (PHP), Prettier (JS/TS/CSS/JSON/MD), Ruff (Python). Save first for PHP and Prettier |

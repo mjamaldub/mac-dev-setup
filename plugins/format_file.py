@@ -47,4 +47,5 @@ class SetupFormatFileCommand(sublime_plugin.TextCommand):
                 panel.run_command("append", {"characters": err or out})
                 window.run_command("show_panel", {"panel": "output." + _PANEL})
             return sublime.status_message("Pint failed")
-        view.run_command("revert")
+        # revert inside the running TextCommand is often ignored; run it after the command returns
+        sublime.set_timeout(lambda: view.run_command("revert"), 0)

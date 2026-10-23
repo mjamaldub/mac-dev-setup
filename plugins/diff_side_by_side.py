@@ -42,7 +42,13 @@ def _sync_scroll(window, left, right, last):
         return
     lw, rw = left.window(), right.window()
     if lw is None or rw is None or lw.id() != window.id() or rw.id() != window.id():
-        _PAIRS.pop(window.id(), None)
+        _restore(window)
+        # a view dragged to another window is outside _restore's reach
+        if left.is_valid():
+            left.set_scratch(True)
+            left.close()
+        if right.is_valid():
+            right.reset_reference_document()
         return
     lp, rp = left.viewport_position(), right.viewport_position()
     if lp != last[0]:

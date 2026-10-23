@@ -62,7 +62,7 @@ class TestSettings(unittest.TestCase):
         allowed = passed_rows("docs/vetting.md") | {"Package Control"}
         self.assertLessEqual(set(pk["installed_packages"]), allowed)
         for gone in ("Emmet", "SqlBeautifier", "SQLTools", "SideBarEnhancements",
-                     "Laravel Blade Highlighter", "LSP-Laravel"):
+                     "Laravel Blade Highlighter"):
             self.assertNotIn(gone, pk["installed_packages"])
 
     def test_intelephense_php_version(self):
@@ -70,6 +70,11 @@ class TestSettings(unittest.TestCase):
             self.skipTest("LSP-intelephense not PASS/WAIVED")
         s = load("LSP-intelephense.sublime-settings")["settings"]
         self.assertEqual(s["intelephense.environment.phpVersion"], "8.4.0")
+
+    def test_laravel_lsp_boots_neo_with_php_8_5(self):
+        s = load("LSP-Laravel.sublime-settings")
+        self.assertEqual(s["server_path"], "auto")  # owner chose auto-updates (vetting.md waivers)
+        self.assertEqual(s["initialization_options"]["phpCommand"], ["/opt/homebrew/opt/php@8.5/bin/php"])
 
     def test_gitsavvy_never_fetches(self):
         g = load("GitSavvy.sublime-settings")

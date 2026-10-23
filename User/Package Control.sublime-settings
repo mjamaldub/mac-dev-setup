@@ -12,6 +12,7 @@
 		"LSP-file-watcher-chokidar",
 		"LSP-html",
 		"LSP-intelephense",
+		"LSP-Laravel",
 		"LSP-json",
 		"LSP-pyright",
 		"LSP-ruff",
@@ -27,5 +28,6 @@
 		"UnitTesting"
 	],
 	"remove_orphaned": true,
-	"in_process_packages": []
+	"in_process_packages": [
+	],
 }

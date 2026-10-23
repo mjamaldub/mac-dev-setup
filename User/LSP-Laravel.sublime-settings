@@ -1,0 +1,6 @@
+{
+	"server_path": "auto",
+	"initialization_options": {
+		"phpCommand": ["/opt/homebrew/opt/php@8.5/bin/php"]
+	}
+}

@@ -1,4 +1,6 @@
 [
 	{ "caption": "Diff: Side by Side vs HEAD", "command": "setup_diff_vs_head" },
-	{ "caption": "Diff: Side by Side vs Branch…", "command": "setup_diff_vs_branch" }
+	{ "caption": "Diff: Side by Side vs Branch…", "command": "setup_diff_vs_branch" },
+	{ "caption": "Ask Claude About This", "command": "setup_ask_agent", "args": { "kind": "claude" } },
+	{ "caption": "Ask Gemini About This", "command": "setup_ask_agent", "args": { "kind": "gemini" } }
 ]

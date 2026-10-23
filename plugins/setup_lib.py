@@ -61,3 +61,29 @@ def default_branch(branches: List[str], current: str) -> Optional[str]:
         if name in branches:
             return name
     return next((b for b in branches if b != current), None)
+
+
+def selection_rows(regions: List[Tuple[int, int, int]]) -> List[Tuple[int, int]]:
+    rows = []
+    for start, end, end_col in regions:
+        if end_col == 0 and end > start:
+            end -= 1
+        rows.append((start + 1, end + 1))
+    return rows
+
+
+def agent_ref(kind: str, rel: str, rows: List[Tuple[int, int]]) -> str:
+    path = "@" + rel.replace(" ", "\\ ")
+    if not rows:
+        return path + " "
+    out = []
+    for a, b in rows:
+        if kind == "gemini":
+            out.append("{} (lines {}-{})".format(path, a, b) if a != b else "{} (line {})".format(path, a))
+        else:
+            out.append("{}#L{}-{}".format(path, a, b) if a != b else "{}#L{}".format(path, a))
+    return " ".join(out) + " "
+
+
+def terminal_tag(kind: str, cwd: str) -> str:
+    return kind + ":" + cwd

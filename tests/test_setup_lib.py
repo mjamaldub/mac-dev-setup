@@ -5,7 +5,7 @@ import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "plugins"))
 
-from setup_lib import build_env, default_branch, find_repo_root, parse_branches, rel_posix, run, terminal_cwd  # noqa: E402
+from setup_lib import build_env, default_branch, find_repo_root, parse_branches, rel_posix, run, terminal_cwd, selection_rows, agent_ref, terminal_tag  # noqa: E402
 
 
 class FindRepoRootTests(unittest.TestCase):
@@ -89,6 +89,18 @@ class BranchTests(unittest.TestCase):
     def test_parse_branches_skips_blank_and_detached(self):
         out = "* (HEAD detached at abc)\n\n main\n"
         self.assertEqual(parse_branches(out), (["main"], ""))
+
+
+class AgentTests(unittest.TestCase):
+    def test_selection_rows_trailing_newline(self): self.assertEqual(selection_rows([(4, 9, 0)]), [(5, 9)])
+    def test_selection_rows_single(self): self.assertEqual(selection_rows([(4, 4, 7)]), [(5, 5)])
+    def test_agent_ref_whole_file(self): self.assertEqual(agent_ref("claude", "app/X.php", []), "@app/X.php ")
+    def test_agent_ref_claude_range(self): self.assertEqual(agent_ref("claude", "a.ts", [(5, 9)]), "@a.ts#L5-9 ")
+    def test_agent_ref_claude_one_line(self): self.assertEqual(agent_ref("claude", "a.ts", [(5, 5)]), "@a.ts#L5 ")
+    def test_agent_ref_claude_multi(self): self.assertEqual(agent_ref("claude", "a.ts", [(1, 2), (8, 8)]), "@a.ts#L1-2 @a.ts#L8 ")
+    def test_agent_ref_gemini(self): self.assertEqual(agent_ref("gemini", "a.ts", [(5, 9)]), "@a.ts (lines 5-9) ")
+    def test_agent_ref_escapes_spaces(self): self.assertEqual(agent_ref("claude", "my dir/a.ts", []), "@my\\ dir/a.ts ")
+    def test_terminal_tag(self): self.assertEqual(terminal_tag("claude", "/r/neo"), "claude:/r/neo")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,44 @@
+# Sublime cheat sheet
+
+Open the workspace: `subl ~/project/neo-crm/neo-crm.sublime-project`. Saving and formatting are manual.
+
+## Find your way
+
+| Key | Does |
+|---|---|
+| Cmd+P | Go to file. Add `@` for a symbol, `:` for a line, `#` for a word in the file (`Contr@store`, `app.tsx:40`) |
+| Cmd+Shift+R | Go to symbol across the project |
+| Cmd+Shift+F | Search the whole project (skips node_modules, vendor, lockfiles, build output) |
+| Cmd+D | Select the next match of the word (repeat for multi-cursor) |
+| Cmd+Shift+P | Command palette (everything below is also there) |
+
+## Code (LSP)
+
+| Key | Does |
+|---|---|
+| F12 | Go to definition |
+| Ctrl+- | Jump back |
+| Shift+F12 | Find references |
+| F6 | Rename symbol |
+| Cmd+. | Code actions / quick fix |
+| Cmd+Alt+F | Format file: Pint (PHP), Prettier (JS/TS/CSS/JSON/MD), Ruff (Python). Save first for PHP and Prettier |
+
+## Terminal and AI
+
+| Key | Does |
+|---|---|
+| Cmd+` | Toggle the terminal panel (opens in the file's git repo) |
+| Cmd+Shift+L | Ask Claude: types `@file#Lx-y` into a Claude tab for this repo, not submitted |
+| Cmd+Shift+G | Ask Gemini: copies path, lines and code, opens gemini.google.com (account from `GEMINI_AUTHUSER`); paste with Cmd+V |
+
+## Diffs (git stays in the terminal)
+
+| Key / palette | Does |
+|---|---|
+| Cmd+K Cmd+D | Side-by-side diff of this file vs HEAD (close either side to restore the layout) |
+| Cmd+K Cmd+B | Side-by-side diff vs a branch's merge-base (`main` preselected) |
+| `git: diff current file inline` | Inline diff of this file |
+| `git: diff` | All changes in the repo |
+| `git: File History` | Commits touching this file |
+| `git: Line History` | History of the selected lines |
+| `git: blame current file` | Blame |

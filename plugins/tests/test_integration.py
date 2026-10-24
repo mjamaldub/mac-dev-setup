@@ -31,7 +31,7 @@ def lines(tag, n=200):
 
 class Base(DeferrableTestCase):
     def setUp(self):
-        self.tmp = os.path.realpath(tempfile.mkdtemp(prefix="sublime-setup-test-"))
+        self.tmp = os.path.realpath(tempfile.mkdtemp(prefix="mac-dev-setup-test-"))
         self.addCleanup(shutil.rmtree, self.tmp, True)
         clip = sublime.get_clipboard()
         self.addCleanup(sublime.set_clipboard, clip)

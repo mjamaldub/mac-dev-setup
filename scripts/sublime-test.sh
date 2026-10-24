@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Run the SublimeSetup in-editor tests (UnitTesting package) in the running Sublime; exit 0 on OK.
 set -euo pipefail
-OUT="${TMPDIR:-/tmp}/sublime-setup-tests.txt"
+OUT="${TMPDIR:-/tmp}/mac-dev-setup-tests.txt"
 SUBL="/Applications/Sublime Text.app/Contents/SharedSupport/bin/subl"
 rm -f "$OUT"
 "$SUBL" --command "unit_testing {\"package\": \"SublimeSetup\", \"output\": \"$OUT\", \"capture_console\": true, \"reload_package_on_testing\": false}"

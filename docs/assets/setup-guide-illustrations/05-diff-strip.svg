@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<defs><filter id="r"><feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="7"/>
+<feDisplacementMap in="SourceGraphic" scale="4"/></filter>
+<marker id="ao" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+<path d="M1 1 L9 5 L1 9" fill="none" stroke="#ef8a1f" stroke-width="1.6"/></marker></defs>
+<rect width="1600" height="900" fill="#fff"/>
+<g fill="none" stroke="#1b1b1b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#r)"><path d="M160 380 C400 360 900 400 1440 370 L1450 560 C900 590 400 550 170 570 Z"/><path d="M240 430 L620 425 M240 470 L560 468 M240 510 L660 505" stroke="#d6402e"/><path d="M760 430 L1180 425 M760 470 L1100 468 M760 510 L1220 505" stroke="#2f6fd0"/><path d="M210 420 L226 420 M210 470 L226 470 M210 510 L226 510" stroke="#d6402e"/><path d="M720 430 L736 430 M728 422 L728 438 M720 470 L736 470 M728 462 L728 478 M720 510 L736 510 M728 502 L728 518" stroke="#2f6fd0"/><circle cx="880" cy="470" r="110" stroke-width="5"/><path d="M960 550 L1050 650" stroke-width="10"/><g transform="translate(1150 830) scale(1.0)">
+<path d="M-48 -40 C-62 -120 -40 -190 6 -192 C52 -194 66 -130 54 -40 C48 -8 -40 -6 -48 -40 Z" fill="#1b1b1b"/>
+<circle cx="-12" cy="-140" r="6" fill="#fff" stroke="none"/><circle cx="20" cy="-142" r="6" fill="#fff" stroke="none"/>
+<path d="M-18 -14 L-26 30 M18 -14 L24 30"/><path d="M-46 -100 C-80 -130 -100 -150 -110 -170"/><path d="M50 -100 C40 -140 -60 -170 -100 -175"/></g></g>
+<g font-family="Noteworthy, 'Bradley Hand', 'Marker Felt', 'Comic Sans MS', cursive"><text x="400" y="330" fill="#d6402e" font-size="36" text-anchor="middle" transform="rotate(0 400 330)">old</text><text x="980" y="330" fill="#2f6fd0" font-size="36" text-anchor="middle" transform="rotate(0 980 330)">new</text><text x="300" y="680" fill="#1b1b1b" font-size="34" text-anchor="start" transform="rotate(0 300 680)">lg  opens lazygit</text><text x="300" y="730" fill="#ef8a1f" font-size="34" text-anchor="start" transform="rotate(0 300 730)">Space = stage, c = commit</text><text x="1300" y="760" fill="#2f6fd0" font-size="30" text-anchor="middle" transform="rotate(0 1300 760)">delta paints it</text></g></svg>

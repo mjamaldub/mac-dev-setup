@@ -6,7 +6,7 @@ Dependency rule: a FAIL dependency makes every dependent FAIL. Licence rule: no 
 
 | Package | Kind | Version/commit | Last update | Source | Advisories checked | Verdict | Notes |
 |---|---|---|---|---|---|---|---|
-| toolchain | paths | node v22.22.0 | n/a | local | n/a | PASS | node `/Users/muhammadjamal/.nvm/versions/node/v22.22.0/bin/node`; git `/opt/homebrew/bin/git` (= `which git`); php `/opt/homebrew/opt/php@8.5/bin/php`; uv `/Users/muhammadjamal/.local/bin/uv`. All exist. |
+| toolchain | paths | node v24.22.1 | n/a | local | n/a | PASS | node `/Users/muhammadjamal/.nvm/versions/node/v24.22.1/bin/node`; git `/opt/homebrew/bin/git` (= `which git`); php `/opt/homebrew/opt/php@8.5/bin/php`; uv `/Users/muhammadjamal/.local/bin/uv`. All exist. |
 | Package Control | package | 4.2.8 | 2026-05-19 | github.com/wbond/package_control (sublimehq) | GH, PC | PASS | MIT, 25.5M installs. |
 | A File Icon | package | 4.0.1 | 2026-10-11 | github.com/SublimeText/AFileIcon | GH, PC | PASS | MIT, 516 py lines read, no network code. |
 | DotENV | package | 2.0.7 | 2024-03 (GitHub); PC listing 2020-10 | github.com/zaynali53/DotENV | GH, PC | PASS | MIT, syntax only, stable, 1 open issue. |

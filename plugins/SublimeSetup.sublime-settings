@@ -1,5 +1,5 @@
 {
-    "path_prepend": ["~/.nvm/versions/node/v22.22.0/bin", "/opt/homebrew/bin"],
+    "path_prepend": ["~/.nvm/versions/node/v24.22.1/bin", "/opt/homebrew/bin"],
     "php_binary": "/opt/homebrew/opt/php@8.5/bin/php",
     "gemini_route": "browser",
     "gemini_authuser": ""

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<defs><filter id="r"><feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="7"/>
+<feDisplacementMap in="SourceGraphic" scale="4"/></filter>
+<marker id="ao" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+<path d="M1 1 L9 5 L1 9" fill="none" stroke="#ef8a1f" stroke-width="1.6"/></marker></defs>
+<rect width="1600" height="900" fill="#fff"/>
+<g fill="none" stroke="#1b1b1b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#r)"><path d="M700 420 C700 330 900 330 900 420 L900 620 L700 620 Z"/><path d="M740 430 L860 430" stroke-width="5"/><path d="M800 620 L800 800"/><path d="M420 360 L540 352 L546 430 L426 438 Z M420 360 L483 400 L540 352"/><path d="M1080 300 L1220 292 L1226 360 L1086 368 Z M1076 330 L1216 322 L1222 390 L1082 398 Z M1072 360 L1212 352 L1218 420 L1078 428 Z"/><path d="M1150 290 L1150 432" stroke="#d6402e"/><g transform="translate(560 760) scale(1.05)">
+<path d="M-48 -40 C-62 -120 -40 -190 6 -192 C52 -194 66 -130 54 -40 C48 -8 -40 -6 -48 -40 Z" fill="#1b1b1b"/>
+<circle cx="-12" cy="-140" r="6" fill="#fff" stroke="none"/><circle cx="20" cy="-142" r="6" fill="#fff" stroke="none"/>
+<path d="M-18 -14 L-26 30 M18 -14 L24 30"/><path d="M50 -110 C90 -150 120 -200 140 -230"/><path d="M-46 -100 C-80 -80 -90 -40 -80 0"/></g><g transform="translate(1180 760) scale(1.05)">
+<path d="M-48 -40 C-62 -120 -40 -190 6 -192 C52 -194 66 -130 54 -40 C48 -8 -40 -6 -48 -40 Z" fill="#1b1b1b"/>
+<circle cx="-12" cy="-140" r="6" fill="#fff" stroke="none"/><circle cx="20" cy="-142" r="6" fill="#fff" stroke="none"/>
+<path d="M-18 -14 L-26 30 M18 -14 L24 30"/><path d="M-48 -110 C-60 -200 -70 -260 -40 -300"/><path d="M50 -110 C60 -200 40 -260 10 -300"/></g><path d="M550 380 C620 360 680 380 730 420" stroke="#ef8a1f" marker-end="url(#ao)"/><path d="M1070 340 C980 320 920 360 880 420" stroke="#ef8a1f" marker-end="url(#ao)"/></g>
+<g font-family="Noteworthy, 'Bradley Hand', 'Marker Felt', 'Comic Sans MS', cursive"><text x="480" y="300" fill="#1b1b1b" font-size="40" text-anchor="middle" transform="rotate(0 480 300)">posting</text><text x="480" y="860" fill="#2f6fd0" font-size="30" text-anchor="middle" transform="rotate(0 480 860)">try one by hand</text><text x="1150" y="250" fill="#1b1b1b" font-size="40" text-anchor="middle" transform="rotate(0 1150 250)">api.hurl</text><text x="1180" y="860" fill="#2f6fd0" font-size="30" text-anchor="middle" transform="rotate(0 1180 860)">send the whole file</text><text x="800" y="300" fill="#d6402e" font-size="36" text-anchor="middle" transform="rotate(0 800 300)">200 OK?</text></g></svg>

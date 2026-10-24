@@ -1,6 +1,8 @@
-# sublime-config
+# mac-dev-setup
 
-Sublime Text 4 setup for TypeScript/React/Next, Laravel/PHP and Python on macOS. Language servers, formatters, a terminal, git diffs and AI helpers, with one-press Control shortcuts.
+macOS dev setup for TypeScript/React/Next, Laravel/PHP and Python: Sublime Text 4 (language servers, formatters, git diffs, AI helpers, one-press Control shortcuts) plus a terminal stack (Ghostty, tmux, fzf, lazygit and friends). Free and open source only.
+
+New here? Start with [docs/setup-guide.md](docs/setup-guide.md).
 
 ## What's in it
 
@@ -11,6 +13,7 @@ Sublime Text 4 setup for TypeScript/React/Next, Laravel/PHP and Python on macOS.
 | `projects/neo-crm.sublime-project` | Workspace with `neo` (Laravel API) and `spectre` (React frontend) |
 | `terminal/` | Ghostty, tmux, lazygit configs and a zsh snippet, symlinked into place |
 | `scripts/install.sh` | Backs up `Packages/User`, then symlinks everything in |
+| `docs/setup-guide.md` | Full guide: every tool, install from scratch, daily workflow, all shortcuts, troubleshooting |
 | `docs/cheatsheet.md` | Every shortcut |
 | `docs/vetting.md` | Licence and security check for every installed package, plus owner waivers |
 
@@ -19,7 +22,7 @@ Sublime Text 4 setup for TypeScript/React/Next, Laravel/PHP and Python on macOS.
 1. Install [Sublime Text 4](https://www.sublimetext.com/) and [Package Control](https://packagecontrol.io/installation).
 2. Clone and link:
    ```bash
-   git clone https://github.com/mjamaldub/sublime-config.git ~/project/sublime-setup
+   git clone https://github.com/mjamaldub/mac-dev-setup.git ~/project/sublime-setup
    bash ~/project/sublime-setup/scripts/install.sh
    ```
    `install.sh` copies the current `Packages/User` to `~/sublime-user-backup-<timestamp>` first. It links the project file into `~/project/neo-crm` (override with `NEO_CRM_DIR`) and never replaces a real file there.
@@ -29,7 +32,7 @@ Keep the clone where it is: the symlinks point at its path.
 
 ### Requirements
 
-- Homebrew `node` (language servers, Prettier) and `php@8.5` (Pint, Laravel server). Paths are in `plugins/SublimeSetup.sublime-settings`.
+- Node 24 LTS via nvm (language servers, Prettier) and Homebrew `php@8.5` (Pint, Laravel server). The Node path is pinned in `plugins/SublimeSetup.sublime-settings` and `User/JsPrettier.sublime-settings`; update both after a Node upgrade.
 - Ask Gemini opens gemini.google.com. Set `export GEMINI_AUTHUSER=<your google account email>` in `~/.zprofile` to pick the account; it stays out of git.
 
 ## Main keys

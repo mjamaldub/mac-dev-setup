@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<defs><filter id="r"><feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="7"/>
+<feDisplacementMap in="SourceGraphic" scale="4"/></filter>
+<marker id="ao" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+<path d="M1 1 L9 5 L1 9" fill="none" stroke="#ef8a1f" stroke-width="1.6"/></marker></defs>
+<rect width="1600" height="900" fill="#fff"/>
+<g fill="none" stroke="#1b1b1b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#r)"><path d="M420 420 L900 420 L900 760 L420 760 Z"/><path d="M420 420 L520 300 L1000 300 L900 420 M900 760 L1000 640 L1000 300"/><path d="M470 470 L620 470 L620 560 L470 560 Z M650 470 L850 470 L850 560 L650 560 Z M470 590 L850 590 L850 720 L470 720 Z"/><path d="M490 500 L510 512 L490 524 M670 500 L690 512 L670 524 M490 620 L510 632 L490 644"/><path d="M520 300 L640 140 L1120 140 L1000 300"/><g transform="translate(1240 520) scale(1.2)">
+<path d="M-48 -40 C-62 -120 -40 -190 6 -192 C52 -194 66 -130 54 -40 C48 -8 -40 -6 -48 -40 Z" fill="#1b1b1b"/>
+<circle cx="-12" cy="-140" r="6" fill="#fff" stroke="none"/><circle cx="20" cy="-142" r="6" fill="#fff" stroke="none"/>
+<path d="M-18 -14 L-26 30 M18 -14 L24 30"/><path d="M-48 -110 C-110 -150 -170 -220 -200 -280"/><path d="M50 -110 C20 -170 -40 -250 -80 -300"/></g><path d="M1240 820 C1100 860 1000 820 960 760" stroke="#ef8a1f" marker-end="url(#ao)"/></g>
+<g font-family="Noteworthy, 'Bradley Hand', 'Marker Felt', 'Comic Sans MS', cursive"><text x="470" y="455" fill="#1b1b1b" font-size="34" text-anchor="start" transform="rotate(0 470 455)"></text><text x="780" y="120" fill="#d6402e" font-size="40" text-anchor="middle" transform="rotate(-2 780 120)">Ctrl+A then d</text><text x="660" y="820" fill="#2f6fd0" font-size="32" text-anchor="middle" transform="rotate(0 660 820)">panes keep running</text><text x="1280" y="830" fill="#ef8a1f" font-size="32" text-anchor="start" transform="rotate(0 1280 830)">tmux attach</text><text x="1330" y="400" fill="#1b1b1b" font-size="30" text-anchor="start" transform="rotate(0 1330 400)">close the lid,</text><text x="1330" y="440" fill="#1b1b1b" font-size="30" text-anchor="start" transform="rotate(0 1330 440)">not the work</text></g></svg>

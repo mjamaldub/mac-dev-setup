@@ -101,4 +101,5 @@ Owner rule: open source + widely used + maintained + pinned version + no surpris
 - WAIVED: LSP-json, LSP-file-watcher-chokidar / chokidar (braces DoS unreachable).
 - WAIVED: PostgreSQL Syntax Highlighting (no licence file).
 - WAIVED (owner, 2026-10-23): LSP-Laravel auto-download of laravel/lsp. Owner chose auto-updates over a pinned binary. Downloads come over HTTPS from laravel/lsp GitHub releases (same origin as the published sha256, so a manual check added little), recheck every 2h. Earlier condition (sha256-verified `server_path`) dropped.
+- WAIVED (owner, 2026-10-24): Package Control `auto_upgrade` on for every package. Owner prefers fixes arriving on their own over staying on the vetted versions; new versions are not re-vetted.
 - Not installed: Emmet, SqlBeautifier, SQLTools, SideBarEnhancements (remove from installed_packages).

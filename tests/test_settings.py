@@ -59,6 +59,7 @@ class TestSettings(unittest.TestCase):
     def test_installed_packages_all_passed_vetting(self):
         pk = load("Package Control.sublime-settings")
         self.assertIs(pk["remove_orphaned"], True)
+        self.assertIs(pk["auto_upgrade"], True)  # owner waiver 2026-10-24 in vetting.md
         allowed = passed_rows("docs/vetting.md") | {"Package Control"}
         self.assertLessEqual(set(pk["installed_packages"]), allowed)
         for gone in ("Emmet", "SqlBeautifier", "SQLTools", "SideBarEnhancements",

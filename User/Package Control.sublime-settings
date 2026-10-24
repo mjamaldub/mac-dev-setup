@@ -27,6 +27,7 @@
 		"Terminus",
 		"UnitTesting"
 	],
+	"auto_upgrade": true,
 	"remove_orphaned": true,
 	"in_process_packages": []
 }

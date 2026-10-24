@@ -1,0 +1,55 @@
+# sublime-config
+
+Sublime Text 4 setup for TypeScript/React/Next, Laravel/PHP and Python on macOS. Language servers, formatters, a terminal, git diffs and AI helpers, with one-press Control shortcuts.
+
+## What's in it
+
+| Path | What |
+|---|---|
+| `User/` | Preferences, keymap and package settings, symlinked into Sublime's `Packages/User` |
+| `plugins/` | Package `SublimeSetup`: terminal toggle, Ask Claude / Ask Gemini, side-by-side diffs, format file |
+| `projects/neo-crm.sublime-project` | Workspace with `neo` (Laravel API) and `spectre` (React frontend) |
+| `scripts/install.sh` | Backs up `Packages/User`, then symlinks everything in |
+| `docs/cheatsheet.md` | Every shortcut |
+| `docs/vetting.md` | Licence and security check for every installed package, plus owner waivers |
+
+## Install
+
+1. Install [Sublime Text 4](https://www.sublimetext.com/) and [Package Control](https://packagecontrol.io/installation).
+2. Clone and link:
+   ```bash
+   git clone https://github.com/mjamaldub/sublime-config.git ~/project/sublime-setup
+   bash ~/project/sublime-setup/scripts/install.sh
+   ```
+   `install.sh` copies the current `Packages/User` to `~/sublime-user-backup-<timestamp>` first. It links the project file into `~/project/neo-crm` (override with `NEO_CRM_DIR`) and never replaces a real file there.
+3. Restart Sublime. Package Control installs the packages listed in `User/Package Control.sublime-settings`.
+
+Keep the clone where it is: the symlinks point at its path.
+
+### Requirements
+
+- Homebrew `node` (language servers, Prettier) and `php@8.5` (Pint, Laravel server). Paths are in `plugins/SublimeSetup.sublime-settings`.
+- Ask Gemini opens gemini.google.com. Set `export GEMINI_AUTHUSER=<your google account email>` in `~/.zprofile` to pick the account; it stays out of git.
+
+## Main keys
+
+All use Control ⌃ unless shown as Cmd. Full list: [docs/cheatsheet.md](docs/cheatsheet.md).
+
+| Key | Does |
+|---|---|
+| Ctrl+Shift+T / O | Toggle terminal / new terminal tab |
+| Ctrl+Shift+L / G | Ask Claude / Ask Gemini about the selection |
+| Ctrl+Shift+J / U / N | Definition / references / rename |
+| Cmd+. | Code actions |
+| Ctrl+Shift+F | Format file (Pint, Prettier, Ruff) |
+| Ctrl+Shift+D / B | Diff vs HEAD / vs a branch |
+
+Saving is manual only.
+
+## Tests
+
+```bash
+python3 -m unittest discover -s tests   # settings, helpers, vetting rules
+bash tests/test_install.sh              # install.sh in a temp dir
+bash scripts/sublime-test.sh            # in-editor tests (needs Sublime running + UnitTesting)
+```

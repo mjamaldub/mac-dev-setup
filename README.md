@@ -22,17 +22,20 @@ New here? Start with [docs/setup-guide.md](docs/setup-guide.md).
 1. Install [Sublime Text 4](https://www.sublimetext.com/) and [Package Control](https://packagecontrol.io/installation).
 2. Clone and link:
    ```bash
-   git clone https://github.com/mjamaldub/mac-dev-setup.git ~/project/sublime-setup
-   bash ~/project/sublime-setup/scripts/install.sh
+   export SETUP_DIR="$HOME/project/mac-dev-setup"   # anywhere you like
+   export NEO_CRM_DIR="$HOME/project/neo-crm"       # optional: folder holding neo + spectre
+   git clone https://github.com/mjamaldub/mac-dev-setup.git "$SETUP_DIR"
+   bash "$SETUP_DIR/scripts/install.sh"
    ```
-   `install.sh` copies the current `Packages/User` to `~/sublime-user-backup-<timestamp>` first. It links the project file into `~/project/neo-crm` (override with `NEO_CRM_DIR`) and never replaces a real file there.
+   Put both exports in `~/.zprofile` so later commands and the zsh snippet find them. `install.sh` copies the current `Packages/User` to `~/sublime-user-backup-<timestamp>` first. It links the project file into `$NEO_CRM_DIR` (default `~/project/neo-crm`, skipped if missing) and never replaces a real file there.
 3. Restart Sublime. Package Control installs the packages listed in `User/Package Control.sublime-settings`.
 
-Keep the clone where it is: the symlinks point at its path.
+Don't move the clone after linking: the symlinks point at its path.
 
 ### Requirements
 
-- Node 24 LTS via nvm (language servers, Prettier) and Homebrew `php@8.5` (Pint, Laravel server). The Node path is pinned in `plugins/SublimeSetup.sublime-settings` and `User/JsPrettier.sublime-settings`; update both after a Node upgrade.
+- Apple Silicon Mac with Homebrew in `/opt/homebrew`.
+- Node 24 LTS via nvm (language servers, Prettier) and Homebrew `php@8.5` (Pint, Laravel server). On start Sublime puts `nvm alias default`'s Node on its PATH, so Node upgrades need no settings change.
 - Ask Gemini opens gemini.google.com. Set `export GEMINI_AUTHUSER=<your google account email>` in `~/.zprofile` to pick the account; it stays out of git.
 
 ## Main keys
@@ -59,7 +62,7 @@ Tools: Ghostty, tmux, fzf, ripgrep, bat, zoxide, eza, lazygit, delta, posting, h
 | `terminal/ghostty/config` | `~/.config/ghostty/config` |
 | `terminal/tmux.conf` | `~/.tmux.conf` |
 | `terminal/lazygit.yml` | `~/Library/Application Support/lazygit/config.yml` (delta as diff renderer) |
-| `terminal/zshrc.zsh` | sourced by one line at the end of `~/.zshrc` (fzf keys, zoxide, eza, bat) |
+| `terminal/zshrc.zsh` | sourced at the end of `~/.zshrc` with `[[ -r $SETUP_DIR/terminal/zshrc.zsh ]] && source $SETUP_DIR/terminal/zshrc.zsh` (fzf keys, zoxide, eza, bat) |
 
 tmux prefix is Ctrl+A: `|` splits side by side, `-` splits top and bottom, `r` reloads the config. Links are made by hand with `ln -s`; `install.sh` does not touch them. Under Claude Code (`$CLAUDECODE` set) `cd`, `ls` and `cat` stay stock.
 

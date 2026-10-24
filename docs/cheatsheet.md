@@ -2,7 +2,7 @@
 
 All custom keys use Control ⌃ (not Command ⌘) unless shown as Cmd.
 
-Open the workspace: `subl ~/project/neo-crm/neo-crm.sublime-project`. Saving and formatting are manual.
+Open the workspace: `subl "$NEO_CRM_DIR/neo-crm.sublime-project"`. Saving and formatting are manual.
 
 ## Find your way
 

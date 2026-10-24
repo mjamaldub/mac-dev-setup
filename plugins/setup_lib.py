@@ -28,12 +28,41 @@ def terminal_cwd(file_path: Optional[str], folders: List[str]) -> Optional[str]:
 
 
 def build_env(base: Dict[str, str], prepend: List[str]) -> Dict[str, str]:
-    parts = [os.path.expanduser(p) for p in prepend]
+    current = base.get("PATH", "").split(":")
+    parts = [p for p in (os.path.expanduser(p) for p in prepend) if p not in current]
     if base.get("PATH"):
         parts.append(base["PATH"])
     env = dict(base)
     env["PATH"] = ":".join(parts)
     return env
+
+
+def nvm_default_bin(nvm_dir: str) -> Optional[str]:
+    # follows `nvm alias default` (e.g. "24", "lts/*", "node") to the newest matching install
+    want = "default"
+    for _ in range(5):
+        alias = os.path.join(nvm_dir, "alias", want)
+        if not os.path.isfile(alias):
+            break
+        with open(alias, encoding="utf-8") as f:
+            want = f.read().strip()
+    if want == "default":
+        return None
+    want = "" if want in ("node", "stable") else want.lstrip("v")
+    versions = os.path.join(nvm_dir, "versions", "node")
+    try:
+        names = os.listdir(versions)
+    except OSError:
+        return None
+    found = []
+    for name in names:
+        v = name.lstrip("v")
+        if not want or v == want or v.startswith(want + "."):
+            try:
+                found.append((tuple(int(x) for x in v.split(".")), name))
+            except ValueError:
+                continue
+    return os.path.join(versions, max(found)[1], "bin") if found else None
 
 
 def run(args: List[str], cwd: str, env: Dict[str, str]) -> Tuple[int, str, str]:

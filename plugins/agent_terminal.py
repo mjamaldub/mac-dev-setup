@@ -5,13 +5,20 @@ from typing import Optional
 import sublime
 import sublime_plugin
 
-from .setup_lib import agent_ref, build_env, find_repo_root, gemini_url, rel_posix, run, selection_rows, terminal_cwd, terminal_tag
+from .setup_lib import agent_ref, build_env, find_repo_root, gemini_url, nvm_default_bin, rel_posix, run, selection_rows, terminal_cwd, terminal_tag
 
 _PANEL = "Terminus"
 
 
 def _settings():
     return sublime.load_settings("SublimeSetup.sublime-settings")
+
+
+def plugin_loaded():
+    # Sublime may start without ~/.zshrc's PATH; give every package (JsPrettier, LSP) nvm's default node
+    node = nvm_default_bin(os.environ.get("NVM_DIR") or os.path.expanduser("~/.nvm"))
+    prepend = ([node] if node else []) + _settings().get("path_prepend", [])
+    os.environ["PATH"] = build_env(dict(os.environ), prepend)["PATH"]
 
 
 def _cwd(window, view):

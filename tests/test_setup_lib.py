@@ -6,7 +6,7 @@ from urllib.parse import urlparse
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "plugins"))
 
-from setup_lib import build_env, default_branch, find_repo_root, parse_branches, rel_posix, run, terminal_cwd, selection_rows, agent_ref, terminal_tag, find_pint_root, formatter_for, format_blocker, gemini_url  # noqa: E402
+from setup_lib import build_env, default_branch, find_repo_root, parse_branches, rel_posix, run, terminal_cwd, selection_rows, agent_ref, terminal_tag, find_pint_root, formatter_for, format_blocker, gemini_url, nvm_default_bin  # noqa: E402
 
 
 class FindRepoRootTests(unittest.TestCase):
@@ -64,6 +64,51 @@ class BuildEnvTests(unittest.TestCase):
     def test_build_env_without_path(self):
         env = build_env({}, ["/opt/homebrew/bin"])
         self.assertEqual(env["PATH"], "/opt/homebrew/bin")
+
+    def test_build_env_skips_entries_already_on_path(self):
+        env = build_env({"PATH": "/opt/homebrew/bin:/usr/bin"}, ["/n/bin", "/opt/homebrew/bin"])
+        self.assertEqual(env["PATH"], "/n/bin:/opt/homebrew/bin:/usr/bin")
+
+
+class NvmDefaultBinTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.nvm = self.tmp.name
+        for v in ("v22.1.0", "v24.9.0", "v24.22.1", "v25.6.0"):
+            os.makedirs(os.path.join(self.nvm, "versions", "node", v, "bin"))
+        os.makedirs(os.path.join(self.nvm, "alias", "lts"))
+
+    def alias(self, name, value):
+        with open(os.path.join(self.nvm, "alias", name), "w") as f:
+            f.write(value + "\n")
+
+    def bin(self, v):
+        return os.path.join(self.nvm, "versions", "node", v, "bin")
+
+    def test_major_picks_newest_patch(self):
+        self.alias("default", "24")
+        self.assertEqual(nvm_default_bin(self.nvm), self.bin("v24.22.1"))
+
+    def test_exact_version(self):
+        self.alias("default", "v22.1.0")
+        self.assertEqual(nvm_default_bin(self.nvm), self.bin("v22.1.0"))
+
+    def test_follows_lts_alias_chain(self):
+        self.alias("default", "lts/*")
+        self.alias("lts/*", "lts/krypton")
+        self.alias("lts/krypton", "v24.22.1")
+        self.assertEqual(nvm_default_bin(self.nvm), self.bin("v24.22.1"))
+
+    def test_node_means_newest(self):
+        self.alias("default", "node")
+        self.assertEqual(nvm_default_bin(self.nvm), self.bin("v25.6.0"))
+
+    def test_none_without_default_or_match(self):
+        self.assertIsNone(nvm_default_bin(self.nvm))
+        self.alias("default", "18")
+        self.assertIsNone(nvm_default_bin(self.nvm))
+        self.assertIsNone(nvm_default_bin(os.path.join(self.nvm, "missing")))
 
 
 class RunTests(unittest.TestCase):

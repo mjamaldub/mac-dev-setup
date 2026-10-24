@@ -68,20 +68,20 @@ There are no Electron apps. Nothing in the setup is allowed to control your Mac:
 |---|---|---|
 | `User/*` | `~/Library/Application Support/Sublime Text/Packages/User/` | Sublime preferences, keys, package settings |
 | `plugins/` | `~/Library/Application Support/Sublime Text/Packages/SublimeSetup` | Custom Sublime commands: terminal toggle, Ask Claude/Gemini, diffs, format |
-| `projects/neo-crm.sublime-project` | `~/project/neo-crm/neo-crm.sublime-project` | Workspace with `neo` and `spectre` |
+| `projects/neo-crm.sublime-project` | `$NEO_CRM_DIR/neo-crm.sublime-project` (skipped if that folder does not exist) | Workspace with `neo` and `spectre` |
 | `terminal/ghostty/config` | `~/.config/ghostty/config` | Ghostty font, theme, clipboard safety |
 | `terminal/tmux.conf` | `~/.tmux.conf` | tmux prefix, splits, mouse, copy |
 | `terminal/lazygit.yml` | `~/Library/Application Support/lazygit/config.yml` | Makes lazygit show diffs through delta |
 | `terminal/zshrc.zsh` | sourced by the last line of `~/.zshrc` | fzf keys, zoxide, `ls`→eza, `cat`→bat, `lg` |
 
-Because these are symlinks, editing the file in the repo changes the live setup straight away. **Keep the clone at `~/project/sublime-setup`.** The links point to that path.
+Because these are symlinks, editing the file in the repo changes the live setup straight away. **Do not move the clone after linking.** The links point to `$SETUP_DIR`. If you move it, update `SETUP_DIR` in `~/.zprofile` and run steps 7 and 9 again.
 
 ### Settings outside the repo
 
 | Where | What |
 |---|---|
 | `~/.zshrc` | oh-my-zsh, plugins, PATH, nvm, your aliases and functions, and the line that loads `terminal/zshrc.zsh` |
-| `~/.zprofile` | `export GEMINI_AUTHUSER=...`. Kept out of git on purpose |
+| `~/.zprofile` | `SETUP_DIR`, `NEO_CRM_DIR`, `GEMINI_AUTHUSER`. Machine-specific, kept out of git on purpose |
 | `~/.p10k.zsh` | The powerlevel10k prompt look |
 | `~/.gitconfig` (global git config) | delta as pager, zdiff3 conflicts, keychain credentials |
 | `~/.local/bin/subl` | Small wrapper so a bare `subl` opens the current folder |
@@ -177,34 +177,54 @@ From here on, close Terminal.app and use **Ghostty** (Cmd+Space, type `ghostty`,
    export PATH="/opt/homebrew/opt/php@8.5/sbin:$PATH"
    ```
 
-The `~/.zshrc` on this Mac also loads nvm in a faster way, which cuts shell start-up from about 0.37 s to 0.10 s. Copy that block, under `# NVM`, if you are moving to a new Mac.
+Optional: nvm's installer adds a loader to `~/.zshrc` that takes about 0.37 s per new shell. This faster version takes about 0.10 s. Put it in place of the installer's lines:
+
+```bash
+export NVM_DIR="$HOME/.nvm"
+# --no-use + default bin on PATH: ~40ms instead of ~200ms for a full `nvm use`
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh" --no-use
+_nvm_default=($NVM_DIR/versions/node/v${$(<$NVM_DIR/alias/default 2>/dev/null)#v}(|.*)(N/nOn[1]))
+if (( $#_nvm_default )); then export PATH="$_nvm_default/bin:$PATH"; else nvm use default --silent >/dev/null 2>&1; fi
+unset _nvm_default
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
+```
 
 ### Step 6: Get this repo
 
+Pick where the clone lives and where your neo-crm folder is (the folder that holds `neo` and `spectre`; skip it if you do not have one). Add both to `~/.zprofile` in your editor, using your own paths:
+
 ```bash
-mkdir -p ~/project
-git clone https://github.com/mjamaldub/mac-dev-setup.git ~/project/sublime-setup
+export SETUP_DIR="$HOME/project/mac-dev-setup"
+export NEO_CRM_DIR="$HOME/project/neo-crm"
 ```
+
+Open a new Ghostty window so they load, then clone:
+
+```bash
+mkdir -p "$(dirname "$SETUP_DIR")"
+git clone https://github.com/mjamaldub/mac-dev-setup.git "$SETUP_DIR"
+```
+
+Every command below uses `$SETUP_DIR` and `$NEO_CRM_DIR`, so nothing else needs editing.
 
 ### Step 7: Link the terminal configs
 
 This block moves any real config file that is already in the way to `<name>.bak-<time>`, so nothing is lost, and then creates the links:
 
 ```bash
-REPO=~/project/sublime-setup
 LG="$HOME/Library/Application Support/lazygit"
 mkdir -p ~/.config/ghostty "$LG"
 link() { [ -e "$2" ] && [ ! -L "$2" ] && mv "$2" "$2.bak-$(date +%Y%m%d%H%M%S)"; ln -sfn "$1" "$2"; }
-link "$REPO/terminal/ghostty/config" ~/.config/ghostty/config
-link "$REPO/terminal/tmux.conf"      ~/.tmux.conf
-link "$REPO/terminal/lazygit.yml"    "$LG/config.yml"
+link "$SETUP_DIR/terminal/ghostty/config" ~/.config/ghostty/config
+link "$SETUP_DIR/terminal/tmux.conf"      ~/.tmux.conf
+link "$SETUP_DIR/terminal/lazygit.yml"    "$LG/config.yml"
 ```
 
 Then add these two lines to the **very end** of `~/.zshrc`. They must be last, because zoxide has to load after everything else:
 
 ```bash
-# Terminal stack (sublime-setup repo)
-[[ -r ~/project/sublime-setup/terminal/zshrc.zsh ]] && source ~/project/sublime-setup/terminal/zshrc.zsh
+# Terminal stack (mac-dev-setup repo)
+[[ -r $SETUP_DIR/terminal/zshrc.zsh ]] && source $SETUP_DIR/terminal/zshrc.zsh
 ```
 
 ### Step 8: Git settings
@@ -231,10 +251,10 @@ Never keep tokens in `~/.git-credentials`. The Keychain and `gh` handle them.
 3. Link the repo into Sublime:
 
    ```bash
-   bash ~/project/sublime-setup/scripts/install.sh
+   bash "$SETUP_DIR/scripts/install.sh"
    ```
 
-   It first copies your current Sublime `User` folder to `~/sublime-user-backup-<time>`, then creates the links. It prints `installed from ... into ...`.
+   It first copies your current Sublime `User` folder to `~/sublime-user-backup-<time>`, then creates the links. It links the workspace file into `$NEO_CRM_DIR`, or prints `skip: ... not found` if that folder does not exist. It prints `installed from ... into ...`.
 
 4. Restart Sublime. Package Control installs the 26 packages listed in `User/Package Control.sublime-settings` by itself. The status bar shows progress. Wait until it stops, then restart Sublime once more.
 
@@ -282,7 +302,7 @@ Run each line in a **new Ghostty window**. The right column shows what a working
 |---|---|
 | `type cd` | `cd is a shell function` (from zoxide) |
 | `type ls cat lg` | `ls is an alias for eza`, `cat is an alias for bat`, `lg is an alias for lazygit` |
-| `node -v` | `v24.22.1` |
+| `node -v` | `v24.x` (whatever `nvm alias default` points at) |
 | `php -v \| head -1` | `PHP 8.5.x` |
 | `tmux -V` | `tmux 3.8` |
 | `rg --version \| head -1` | `ripgrep 15.x` |
@@ -290,7 +310,7 @@ Run each line in a **new Ghostty window**. The right column shows what a working
 | `/Applications/Ghostty.app/Contents/MacOS/ghostty +validate-config` | Prints nothing (no errors) |
 | `tmux new -s check` then `Ctrl+A` then `\|` | Window splits into a left and right pane. Leave with `exit` twice |
 | Press `Ctrl+R` at an empty prompt | A searchable list of past commands appears. Esc closes it |
-| `cd ~/project/sublime-setup && python3 -m unittest discover -s tests` | Ends with `OK` |
+| `cd "$SETUP_DIR" && python3 -m unittest discover -s tests` | Ends with `OK` |
 
 If a line is wrong, look it up in [Troubleshooting](#16-troubleshooting).
 
@@ -308,12 +328,12 @@ Follow these steps exactly once. After that the routine will feel natural.
    `-A` means: if `main` already exists, rejoin it; if not, create it. Use this same command every day. A green bar appears at the bottom; that is tmux.
 3. **Go to the project.**
    ```bash
-   cd ~/project/neo-crm/neo
+   cd "$NEO_CRM_DIR/neo"
    ```
    After the first visit, `cd neo` is enough, from any folder. zoxide remembers it.
 4. **Open the code in Sublime:**
    ```bash
-   subl ~/project/neo-crm/neo-crm.sublime-project
+   subl "$NEO_CRM_DIR/neo-crm.sublime-project"
    ```
 5. **Make a pane for a server.** Press `Ctrl+A`, let go, then press `-`. The window splits into top and bottom. The new pane opens in the same folder. Start the server there, for example `sail up` or `npm run dev`.
 6. **Make a pane for Claude Code.** Press `Ctrl+A`, then `|`. Type `cc` to start Claude Code. Shift+Enter adds a new line in its input box; Enter sends.
@@ -572,7 +592,7 @@ You can also pipe any list into fzf: `git branch \| fzf`, or `rg -l TODO \| fzf`
 
 | Type | Does |
 |---|---|
-| `cd ~/project/neo-crm/neo` | Normal cd, and zoxide remembers the folder |
+| `cd "$NEO_CRM_DIR/neo"` | Normal cd, and zoxide remembers the folder |
 | `cd neo` | Jumps to the best-ranked folder whose path matches `neo` |
 | `cd crm neo` | Several words: the path must contain both, in that order |
 | `cd -` | Back to the previous folder |
@@ -836,7 +856,7 @@ password=test-password
 
 ## 13. Sublime Text
 
-**Start:** `subl` in a folder (opens it, or its `.sublime-project`), `subl file.php`, or the neo-crm workspace with `subl ~/project/neo-crm/neo-crm.sublime-project`.
+**Start:** `subl` in a folder (opens it, or its `.sublime-project`), `subl file.php`, or the neo-crm workspace with `subl "$NEO_CRM_DIR/neo-crm.sublime-project"`.
 
 **What is set up:**
 
@@ -921,17 +941,12 @@ Full list: [cheatsheet.md](cheatsheet.md).
 | oh-my-zsh | `omz update` | Monthly |
 | powerlevel10k and the plugins | `git -C <folder> pull` for each folder in `~/.oh-my-zsh/custom` | Monthly |
 
-**After a Node update**, two Sublime settings still point at the old Node path. Change both to the new version folder, then restart Sublime:
-
-- `plugins/SublimeSetup.sublime-settings` → `path_prepend`
-- `User/JsPrettier.sublime-settings` → `node_path`
-
-Run `ls ~/.nvm/versions/node` to see the exact folder name.
+**After a Node update**, restart Sublime. On start it reads `nvm alias default` and puts that Node first on its PATH, so language servers and Prettier pick up the new version with no settings to edit.
 
 Before adding a new tool, check its licence and its CVEs, and add a row to [vetting.md](vetting.md). Run the repo tests after any change:
 
 ```bash
-cd ~/project/sublime-setup && python3 -m unittest discover -s tests
+cd "$SETUP_DIR" && python3 -m unittest discover -s tests
 ```
 
 ---
@@ -950,7 +965,7 @@ cd ~/project/sublime-setup && python3 -m unittest discover -s tests
 | A tmux config change doesn't apply | Prefix `r`. Some options need `tmux kill-server` |
 | `git diff` shows no colours | `git config --global core.pager` must print `delta` |
 | lazygit diffs aren't coloured | `ls -l "$HOME/Library/Application Support/lazygit/config.yml"` must point to the repo |
-| Sublime language server or Prettier fails | The Node path in Sublime settings is out of date. See section 15 |
+| Sublime language server or Prettier fails | Check `cat ~/.nvm/alias/default` names an installed version (`ls ~/.nvm/versions/node`), then restart Sublime. See section 15 |
 | Something runs the wrong PHP | `which php` must be under `/opt/homebrew/opt/php@8.5`. Open a new tab after editing `~/.zshrc` |
 | Git asks for a password | `gh auth status`. If logged out, run `gh auth login` |
 | Pasting asks for confirmation | Ghostty's paste protection: the text contains a newline and would run straight away. Check it, then confirm |

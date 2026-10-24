@@ -67,6 +67,17 @@ Dependency rule: a FAIL dependency makes every dependent FAIL. Licence rule: no 
 | laravel/lsp | server | v0.0.32 | 2026-10-15 | github.com/laravel/lsp | GH none | PASS | See LSP-Laravel row. Boots project PHP and reads `.env`. |
 | chokidar | server | 3.6.0 (npm latest 6.0.0) | 2024 | npmjs.com/package/chokidar | GH none, audit 2 high via braces | FAIL | See LSP-file-watcher-chokidar row. |
 | @google/gemini-cli | server | 0.65.0 | 2026-10-21 | github.com/google-gemini/gemini-cli | GH, audit 0 | PASS | Apache-2.0. GHSA-wpqr-6v78-jr5g (critical RCE) affects <0.39.1 only; 2025 prompt-injection flaw fixed in 0.1.14. Native deps @github/keytar, node-pty. |
+| tmux | terminal | 3.8 | 2026 | github.com/tmux/tmux (Homebrew) | GH | PASS | ISC. CVE-2026-11623 fixed after 3.6a. `allow-passthrough off`. |
+| fzf | terminal | 0.74.5 | 2026 | github.com/junegunn/fzf (Homebrew) | GH | PASS | MIT. CVE-2026-53433 affects `--listen` in 0.73.1; `--listen` not used. |
+| Ghostty | terminal | 1.3.1 | 2026 | ghostty.org (Homebrew cask) | GH | PASS | MIT. CVE-2026-26982 fixed in 1.3.0. clipboard-read = ask, paste protection on. |
+| lazygit | terminal | 0.66.2 | 2026 | github.com/jesseduffield/lazygit (Homebrew) | GH | PASS | MIT. All listed fixes are in <=0.48. |
+| bat | terminal | 0.26.1 | 2026 | github.com/sharkdp/bat (Homebrew) | GH | PASS | MIT/Apache-2.0. |
+| zoxide | terminal | 0.10.0 | 2026 | github.com/ajeetdsouza/zoxide (Homebrew) | GH | PASS | MIT. |
+| eza | terminal | 0.23.5 | 2026 | github.com/eza-community/eza (Homebrew) | GH | PASS | EUPL-1.2. |
+| git-delta | terminal | 0.20.1 | 2026 | github.com/dandavison/delta (Homebrew) | GH | PASS | MIT. |
+| hurl | terminal | 8.0.1 | 2026 | github.com/Orange-OpenSource/hurl (Homebrew) | GH | PASS | Apache-2.0. |
+| posting | terminal | 2.11.2 | 2026 | github.com/darrenburns/posting (Homebrew) | GH | PASS | Apache-2.0. |
+| ripgrep | terminal | 15.2.0 | 2026 | github.com/BurntSushi/ripgrep (Homebrew) | GH | PASS | MIT/Unlicense. Already installed. |
 
 ## Notes
 
@@ -90,6 +101,7 @@ Dependency rule: a FAIL dependency makes every dependent FAIL. Licence rule: no 
 - LSP-file-watcher-chokidar / chokidar: low. braces DoS needs crafted globs from the owner's own config; optional.
 - PostgreSQL Syntax Highlighting: low. Syntax only; README says BSD-compatible, no licence file.
 - SideBarEnhancements: low. No licence; unwanted, simply drop.
+- Rejected terminal tools: kitty (six 2026 CVEs incl. render-time RCE), bruno (Electron), Yaak (paid for commercial use).
 - Dropped, not waiver candidates: Emmet, SqlBeautifier, SQLTools.
 
 ## Owner waivers (2026-10-22)

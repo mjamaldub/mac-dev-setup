@@ -9,6 +9,7 @@ Sublime Text 4 setup for TypeScript/React/Next, Laravel/PHP and Python on macOS.
 | `User/` | Preferences, keymap and package settings, symlinked into Sublime's `Packages/User` |
 | `plugins/` | Package `SublimeSetup`: terminal toggle, Ask Claude / Ask Gemini, side-by-side diffs, format file |
 | `projects/neo-crm.sublime-project` | Workspace with `neo` (Laravel API) and `spectre` (React frontend) |
+| `terminal/` | Ghostty, tmux, lazygit configs and a zsh snippet, symlinked into place |
 | `scripts/install.sh` | Backs up `Packages/User`, then symlinks everything in |
 | `docs/cheatsheet.md` | Every shortcut |
 | `docs/vetting.md` | Licence and security check for every installed package, plus owner waivers |
@@ -45,6 +46,19 @@ All use Control ⌃ unless shown as Cmd. Full list: [docs/cheatsheet.md](docs/ch
 | Ctrl+Shift+D / B | Diff vs HEAD / vs a branch |
 
 Saving is manual only.
+
+## Terminal
+
+Tools: Ghostty, tmux, fzf, ripgrep, bat, zoxide, eza, lazygit, delta, posting, hurl (all Homebrew, vetted in `docs/vetting.md`). The prompt stays powerlevel10k.
+
+| File | Linked to |
+|---|---|
+| `terminal/ghostty/config` | `~/.config/ghostty/config` |
+| `terminal/tmux.conf` | `~/.tmux.conf` |
+| `terminal/lazygit.yml` | `~/Library/Application Support/lazygit/config.yml` (delta as diff renderer) |
+| `terminal/zshrc.zsh` | sourced by one line at the end of `~/.zshrc` (fzf keys, zoxide, eza, bat) |
+
+tmux prefix is Ctrl+A: `|` splits side by side, `-` splits top and bottom, `r` reloads the config. Links are made by hand with `ln -s`; `install.sh` does not touch them. Under Claude Code (`$CLAUDECODE` set) `cd`, `ls` and `cat` stay stock.
 
 ## Tests
 

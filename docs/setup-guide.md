@@ -869,7 +869,8 @@ password=test-password
 | Git | GitSavvy commands in the palette and side-by-side diffs (git commands themselves stay in the terminal) |
 | Terminal | Terminus panel inside Sublime |
 | AI | Ask Claude (uses your Claude Code tab) and Ask Gemini (gemini.google.com in the browser) |
-| Other | Blade, Dockerfile, .env and PostgreSQL syntax; Markdown preview and table of contents |
+| Markdown | Ctrl+Shift+V shows the file formatted in your browser (offline, nothing sent to GitHub); table of contents from the palette |
+| Other | Blade, Dockerfile, .env and PostgreSQL syntax |
 | Search | Skips `.git`, `node_modules`, `vendor`, build output and lock files |
 
 ### Sublime shortcuts
@@ -896,8 +897,9 @@ All custom keys use **Control**, not Command, unless written as Cmd.
 | Ctrl+Shift+G | Ask Gemini: copies the path, lines and code, then opens Gemini. Paste with Cmd+V |
 | Ctrl+Shift+D | Side-by-side diff of this file against HEAD. Close either side to restore the layout |
 | Ctrl+Shift+B | Side-by-side diff against a branch (`main` is preselected) |
+| Ctrl+Shift+V | In a `.md` file: preview it in the browser. Save, then press again to refresh |
 
-**Palette-only commands** (Cmd+Shift+P, then type): `git: diff current file inline`, `git: diff`, `git: File History`, `git: Line History`, `git: blame current file`, `Markdown Preview`, `MarkdownTOC`.
+**Palette-only commands** (Cmd+Shift+P, then type): `git: diff current file inline`, `git: diff`, `git: File History`, `git: Line History`, `git: blame current file`, `MarkdownTOC:Insert TOC`, `MarkdownTOC:Update TOC`.
 
 Full list: [cheatsheet.md](cheatsheet.md).
 
@@ -927,6 +929,7 @@ Full list: [cheatsheet.md](cheatsheet.md).
 | Open code | `subl` |
 | Format the file in Sublime | Cmd+S, then Ctrl+Shift+F |
 | Ask Claude about selected code | Ctrl+Shift+L in Sublime |
+| Read a Markdown file formatted | Ctrl+Shift+V in Sublime |
 | Reload configs | tmux: Ctrl+A then `r`; Ghostty: Cmd+Shift+,; zsh: `reload` |
 
 ---

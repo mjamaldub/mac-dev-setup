@@ -50,6 +50,7 @@ All use Control ⌃ unless shown as Cmd. Full list: [docs/cheatsheet.md](docs/ch
 | Cmd+. | Code actions |
 | Ctrl+Shift+F | Format file (Pint, Prettier, Ruff) |
 | Ctrl+Shift+D / B | Diff vs HEAD / vs a branch |
+| Ctrl+Shift+V | Preview Markdown in the browser |
 
 Saving is manual only.
 

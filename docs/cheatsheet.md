@@ -45,3 +45,11 @@ Open the workspace: `subl "$NEO_CRM_DIR/neo-crm.sublime-project"`. Saving and fo
 | `git: File History` | Commits touching this file |
 | `git: Line History` | History of the selected lines |
 | `git: blame current file` | Blame |
+
+## Markdown
+
+| Key / palette | Does |
+|---|---|
+| Ctrl+Shift+V | Preview this `.md` file in the browser (offline parser; press again after saving to refresh) |
+| `Markdown Preview: Preview in Browser` | Same, from the palette |
+| `MarkdownTOC:Insert TOC` | Insert a table of contents at the cursor |

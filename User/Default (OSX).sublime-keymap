@@ -9,5 +9,6 @@
 	{ "keys": ["super+period"], "command": "lsp_code_actions", "context": [{ "key": "lsp.session_with_capability", "operand": "codeActionProvider" }] },
 	{ "keys": ["ctrl+shift+d"], "command": "setup_diff_vs_head" },
 	{ "keys": ["ctrl+shift+b"], "command": "setup_diff_vs_branch" },
-	{ "keys": ["ctrl+shift+f"], "command": "setup_format_file" }
+	{ "keys": ["ctrl+shift+f"], "command": "setup_format_file" },
+	{ "keys": ["ctrl+shift+v"], "command": "markdown_preview", "args": { "target": "browser", "parser": "markdown" }, "context": [{ "key": "selector", "operand": "text.html.markdown" }] }
 ]
